@@ -124,6 +124,9 @@ export class BufferPtr<TArrayBuffer extends ArrayBufferLike = ArrayBufferLike> {
     getAndDec() {
         return this.buffer[this.offset--];
     }
+    put(data: number) {
+        this.buffer[this.offset] = data;
+    }
     putAndInc(data: number) {
         this.buffer[this.offset++] = data;
     }
@@ -221,7 +224,7 @@ export class BufferPtr<TArrayBuffer extends ArrayBufferLike = ArrayBufferLike> {
         return input;
     }
 
-    getAndIncS8Le() {
+    getAndIncS8() {
         const rv = this.getAndInc();
         return BufferPtr.toSigned(rv, 7);
     }
@@ -315,7 +318,7 @@ export class BufferPtr<TArrayBuffer extends ArrayBufferLike = ArrayBufferLike> {
 
     getCString(len?: number) {
         let nulByteIdx = this.buffer.indexOf(0, this.offset);
-        if (len !== undefined && len < (nulByteIdx - this.offset)) {
+        if (len !== undefined && len < nulByteIdx - this.offset) {
             nulByteIdx = len + this.offset;
         }
         const buffy = this.buffer.slice(this.offset, nulByteIdx);

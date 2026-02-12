@@ -123,7 +123,7 @@ export interface PluginDetailsRow {
  */
 export interface PluginDetailsObj {
     caption: string;
-    row: PluginDetailsRow[];
+    row: (PluginDetailsRow | undefined | false | 0)[];
 }
 
 /**
