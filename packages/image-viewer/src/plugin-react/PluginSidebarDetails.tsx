@@ -1,6 +1,6 @@
 /** biome-ignore-all lint/complexity/useArrowFunction: <explanation> */
 import { useEffect, useState } from 'react';
-import type { PluginDetailsObj } from '../plugin/plugin';
+import type { PluginDetailsObj, PluginDetailsRow } from '../plugin/plugin';
 import styles from './PluginSidebarDetails.module.css';
 import type { PluginFancySelectionObj } from './usePluginHandleSelection';
 
@@ -33,12 +33,15 @@ export function PluginSidebarDetails({
         <table className={styles.imageDetails}>
             <caption>{detailsObj.caption}</caption>
             <tbody>
-                {detailsObj.row.map((r) => (
-                    <tr key={r.key}>
-                        <th scope="row">{r.header}</th>
-                        <td>{r.data}</td>
-                    </tr>
-                ))}
+                {detailsObj.row.map(
+                    (r) =>
+                        Boolean(r) && r && (
+                            <tr key={r.key}>
+                                <th scope="row">{r.header}</th>
+                                <td>{r.data}</td>
+                            </tr>
+                        ),
+                )}
             </tbody>
         </table>
     );

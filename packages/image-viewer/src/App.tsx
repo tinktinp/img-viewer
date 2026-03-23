@@ -38,6 +38,7 @@ import { Sidebar } from './Sidebar';
 import { Umk3IosPlugin } from './plugins/umk3-ios/Umk3IosPlugin';
 import { useImageLibrary } from './useImageLibrary';
 import { sortNames } from './utils/sortNames';
+import { MkAdvancePlugin } from './plugins/mk-advance/MkAdvancePlugin';
 
 console.log('There is no knowledge that is not power. Feb 4th, 2026.');
 
@@ -58,6 +59,7 @@ const plugins: Plugin[] = [
     new ArcadeRomsPlugin(),
     new Umk3IosPlugin(),
     new DcsPlugin(),
+    new MkAdvancePlugin(),
 ];
 
 function usePluginItems() {

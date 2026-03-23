@@ -51,9 +51,12 @@ export function processPaletteInFormat(
     ptr: BufferPtr,
     id = '',
     format: PaletteFormat,
+    paletteSize?: number,
 ) {
     const rgb: [number, number, number, number][] = [];
-    const paletteSize = ptr.getAndInc16Le();
+    if (paletteSize === undefined) {
+        paletteSize = ptr.getAndInc16Le();
+    }
     if (paletteSize === 0) {
         return { id, paletteSize, rgb };
     }

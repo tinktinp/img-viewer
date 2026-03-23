@@ -6,11 +6,15 @@
     },
     "cSpell.words": [
         "anitab",
+        "anitable",
         "bitnum",
+        "ermac",
         "gfxrom",
+        "kontinue",
         "Mklk",
         "Romset",
-        "subframe"
+        "subframe",
+        "unlzss"
     ],
     "typescript.tsdk": "node_modules/typescript/lib"
 }

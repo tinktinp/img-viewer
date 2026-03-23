@@ -143,7 +143,7 @@ function type2SimpleRLE(
     const inPtr = new BufferPtr(buffer, 4);
 
     while (!inPtr.atEnd()) {
-        const byte = inPtr.getAndIncS8Le();
+        const byte = inPtr.getAndIncS8();
         if (byte < 0) {
             const ch = inPtr.getAndInc(); // get the fill byte
             outPtr.fill(ch, Math.abs(byte) + 1);
